@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Universidad Registro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <nav>
+        <%= link_to "Inicio", root_path %> |
+        <%= link_to "Estudiantes", estudiantes_path %> |
+        <%= link_to "Cursos", cursos_path %> |
+        <%= link_to "Inscripciones", inscripciones_path %>
+        <span class="right">
+          <% if logged_in? %>
+            <strong><%= current_user.nombre %></strong>
+            <%= button_to "Salir", logout_path, method: :delete, class: "btn btn-link" %>
+          <% else %>
+            <%= link_to "Entrar", login_path %>
+          <% end %>
+        </span>
+      </nav>
+    </header>
+
+    <main class="container">
+      <% if notice %><p class="notice"><%= notice %></p><% end %>
+      <% if alert %><p class="alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

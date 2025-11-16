@@ -1,0 +1,25 @@
+<h1><%= @curso.nombre %> (<%= @curso.codigo %>)</h1>
+<p><%= @curso.descripcion %></p>
+<p>Inicio: <%= @curso.fecha_inicio %> — Fin: <%= @curso.fecha_fin %></p>
+
+<hr>
+
+<h2>Inscribir estudiante</h2>
+<%= form_with(model: @inscripcion, url: curso_inscripciones_path(@curso), data: { turbo_stream: true }) do |f| %>
+  <%= f.hidden_field :curso_id, value: @curso.id %>
+  <div class="field">
+    <%= f.label :estudiante_id, "Estudiante" %>
+    <%= f.collection_select :estudiante_id, @estudiantes, :id, :nombre, prompt: "Selecciona..." %>
+  </div>
+  <div class="actions">
+    <%= f.submit "Inscribir", class: "btn" %>
+  </div>
+<% end %>
+
+<h2>Estudiantes inscritos</h2>
+<div id="inscripciones">
+  <%= render @curso.inscripciones %>
+</div>
+
+<%= link_to "Editar curso", edit_curso_path(@curso), class: "btn" %> |
+<%= link_to "Volver", cursos_path %>

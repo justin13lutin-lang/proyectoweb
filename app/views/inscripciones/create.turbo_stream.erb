@@ -1,0 +1,2 @@
+<%= turbo_stream.append "inscripciones", partial: "inscripciones/inscripcion", locals: { inscripcion: @inscripcion } %>
+<%= turbo_stream.update "notice", "<p class='notice'>Inscripción creada.</p>".html_safe %>

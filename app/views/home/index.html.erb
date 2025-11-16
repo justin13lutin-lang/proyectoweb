@@ -1,0 +1,20 @@
+<h1>Panel de la Universidad</h1>
+
+<div class="cards">
+  <div class="card">
+    <h3>Estudiantes</h3>
+    <p><%= @estudiantes_count %></p>
+    <%= link_to "Ver", estudiantes_path, class: "btn" %>
+  </div>
+  <div class="card">
+    <h3>Cursos</h3>
+    <p><%= @cursos_count %></p>
+    <%= link_to "Ver", cursos_path, class: "btn" %>
+  </div>
+  <div class="card">
+    <h3>Inscripciones</h3>
+    <p><%= @inscripciones_count %></p>
+    <%= link_to "Ver", inscripciones_path, class: "btn" %>
+  </div>
+</div>
+

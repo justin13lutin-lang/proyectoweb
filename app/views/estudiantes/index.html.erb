@@ -1,0 +1,27 @@
+<h1>Estudiantes</h1>
+<%= link_to "Nuevo estudiante", new_estudiante_path, class: "btn" %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Carnet</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @estudiantes.each do |e| %>
+      <tr>
+        <td><%= link_to e.nombre, e %></td>
+        <td><%= e.email %></td>
+        <td><%= e.carnet %></td>
+        <td>
+          <%= link_to "Editar", edit_estudiante_path(e) %> |
+          <%= link_to "Eliminar", e, data: { turbo_method: :delete, turbo_confirm: "¿Eliminar?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

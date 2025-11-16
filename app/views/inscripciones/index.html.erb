@@ -1,0 +1,18 @@
+<h1>Inscripciones</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Curso</th>
+      <th>Estudiante</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @inscripciones.each do |i| %>
+      <tr>
+        <td><%= link_to i.curso.codigo, i.curso %></td>
+        <td><%= link_to i.estudiante.nombre, i.estudiante %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

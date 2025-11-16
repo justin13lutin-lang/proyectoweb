@@ -1,0 +1,37 @@
+<%= form_with(model: estudiante, local: true, id: "form-estudiante") do |form| %>
+  <% if estudiante.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(estudiante.errors.count, "error") %> impiden guardar:</h2>
+      <ul>
+        <% estudiante.errors.each do |e| %>
+          <li><%= e.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :nombre %>
+    <%= form.text_field :nombre, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true, id: "estudiante_email" %>
+    <small id="email_error" class="text-error" style="display:none;">Email inválido.</small>
+  </div>
+
+  <div class="field">
+    <%= form.label :fecha_nacimiento %>
+    <%= form.date_field :fecha_nacimiento, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :carnet %>
+    <%= form.text_field :carnet, required: true %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

@@ -1,0 +1,7 @@
+<div id="inscripcion_<%= inscripcion.id %>" class="inscripcion-item">
+  <strong><%= inscripcion.estudiante.nombre %></strong>
+  <%= button_to "Eliminar", curso_inscripcion_path(inscripcion.curso, inscripcion),
+                method: :delete,
+                data: { turbo_stream: true, turbo_confirm: "¿Eliminar inscripción?" },
+                class: "btn btn-danger btn-small" %>
+</div>

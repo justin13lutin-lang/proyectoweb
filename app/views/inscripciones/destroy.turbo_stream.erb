@@ -1,0 +1,2 @@
+<%= turbo_stream.remove "inscripcion_#{@inscripcion.id}" %>
+<%= turbo_stream.update "notice", "<p class='notice'>Inscripción eliminada.</p>".html_safe %>
